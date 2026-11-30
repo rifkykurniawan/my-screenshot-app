@@ -124,14 +124,14 @@ Recorded results (headless Chromium 1248 against `python3 -m http.server`):
 
 ## Day 5: Verification and audit
 
-- [ ] Load unpacked in Chrome and click through, recording each element:
+- [x] Load unpacked in Chrome and click through, recording each element:
   - popup: four mode buttons and three delay chips, plus the stored delay restored on reopen
   - editor: every tool button, color, stroke, sliders, export panel, watermark, beautify, copy and save
-- [ ] Keyboard-only pass on both surfaces: Tab order, Enter and Space, Escape in panels, visible focus everywhere
-- [ ] Check the popup at 320px and the editor at 1350, 1150, 950, 800, 700 and 480 breakpoints, plus `(pointer: coarse)`
-- [ ] Check `prefers-reduced-motion: reduce`
-- [ ] Update the README project structure with the `styles/` and `fonts/` folders
-- [ ] Run the AFTER-mode audit on the changed UI and write `anti-slop/audit-001-YYYY-MM-DD.md`
+- [x] Keyboard-only pass on both surfaces: Tab order, Enter and Space, Escape in panels, visible focus everywhere
+- [x] Check the popup at 320px and the editor at 1350, 1150, 950, 800, 700 and 480 breakpoints, plus `(pointer: coarse)`
+- [x] Check `prefers-reduced-motion: reduce`
+- [x] Update the README project structure with the `styles/` and `fonts/` folders
+- [x] Run the AFTER-mode audit on the changed UI and write `anti-slop/audit-001-YYYY-MM-DD.md`
 - **Done when:** the delivery gate passes with recorded evidence, there are no console errors, and the audit findings are listed.
 
 ## Out of scope
