@@ -120,7 +120,7 @@ body {
 .app-header button:focus-visible,
 .app-header select:focus-visible,
 .app-header input:focus-visible {
-  outline: 2px solid var(--accent-blue);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 

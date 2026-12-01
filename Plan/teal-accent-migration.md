@@ -1,6 +1,6 @@
 # Teal Accent Migration: 3-Day Plan
 
-Status: Planned
+Status: Day 1 code complete, Day 2 pending
 Started: 2026-11-27
 Last updated: 2026-11-27
 
@@ -24,15 +24,15 @@ The rewrite is small: one token family plus about 17 hard-coded values across `s
 
 ## Decisions to confirm before Day 1
 
-- [ ] **Teal value**: `#14b8a6` base, `#0d9488` hover, `#5eead4` light for slider hover.
-- [ ] **Annotation palette**: keep the blue `#3b82f6` drawing swatch. It is a user tool color, not chrome. Add teal as an extra drawing color only if you ask for it.
+- [x] **Teal value**: `#14b8a6` base, `#0d9488` hover, `#5eead4` light for slider hover.
+- [x] **Annotation palette**: keep the blue `#3b82f6` drawing swatch. It is a user tool color, not chrome. Add teal as an extra drawing color only if you ask for it.
 - [ ] **Brand mark**: keep the popup and capture mark sky `#38bdf8`. The editor `.brand-icon` is currently a blue gradient, so align it to sky for consistency, or switch it to teal if you want the mark to match the accent.
 - [ ] **Collision**: teal and the emerald area mode never share a screen except the popup focus ring. Accept that, or shift the area mode to a greener green.
 
 ## Day 1: Token layer and shared components
 
-- [ ] Add a teal scale to `styles/tokens.css`: `--teal-300 #5eead4`, `--teal-400 #2dd4bf`, `--teal-500 #14b8a6`, `--teal-600 #0d9488`, `--teal-700 #0f766e`.
-- [ ] Repoint the semantic accent tokens:
+- [x] Add a teal scale to `styles/tokens.css`: `--teal-300 #5eead4`, `--teal-400 #2dd4bf`, `--teal-500 #14b8a6`, `--teal-600 #0d9488`, `--teal-700 #0f766e`.
+- [x] Repoint the semantic accent tokens:
   - `--accent: var(--teal-500)` and `--accent-hover: var(--teal-600)`
   - `--accent-action-soft: rgba(20, 184, 166, 0.16)`
   - `--accent-action-soft-hover: rgba(20, 184, 166, 0.28)`
@@ -41,9 +41,18 @@ The rewrite is small: one token family plus about 17 hard-coded values across `s
   - `--border-action: rgba(20, 184, 166, 0.4)`
   - `--shadow-action: 0 4px 14px rgba(13, 148, 136, 0.35)` and `--shadow-action-hover`
   - `--glow-accent: 0 0 6px rgba(20, 184, 166, 0.6)`
-- [ ] In `styles/components.css`, replace the `--blue-600` and `--blue-700` primary gradient with accent tokens, and `--blue-300` on the slider thumb hover with `--teal-300`.
-- [ ] Remove the `--blue-*` tokens if they are unreferenced after the swap, or keep `--blue-500` only as a documented drawing color.
+- [x] In `styles/components.css`, replace the `--blue-600` and `--blue-700` primary gradient with accent tokens, and `--blue-300` on the slider thumb hover with `--teal-300`.
+- [x] Remove the `--blue-*` tokens if they are unreferenced after the swap, or keep `--blue-500` only as a documented drawing color.
 - **Done when:** the shared primary button, active states, sliders, focus ring and tokenized text links are teal, and no raw blue remains in the shared layer.
+- **Recorded 2026-11-27 (headless Chromium 1248 against file://):**
+  - Static grep across `styles/` returns no blue hex, no blue rgba, and no `--blue-*` reference.
+  - `--accent` resolves to `#14b8a6`, `--accent-hover` to `#0d9488`, `--accent-action-soft` to `rgba(20, 184, 166, 0.16)`.
+  - Primary button: gradient `rgb(13, 148, 136)` to `rgb(15, 118, 110)`, shadow `rgba(13, 148, 136, 0.35) 0 4px 14px`.
+  - Focus ring: `2px solid rgb(20, 184, 166)`. The editor header override now points at `var(--accent)`.
+  - Token chip and active segmented: `rgba(20, 184, 166, 0.16)` background with `rgba(20, 184, 166, 0.38)` border.
+  - Slider `accent-color`: `rgb(20, 184, 166)`.
+  - No console errors.
+  - Still blue until Day 2: the local `--accent-blue` variables, `.tool-btn.active`, the three control-active borders, `.beautify-preset.active`, `.template-reset`, and the beautify checkbox.
 
 ## Day 2: Editor surface and states
 
@@ -54,7 +63,7 @@ The rewrite is small: one token family plus about 17 hard-coded values across `s
   - `.beautify-preset.active` border and background
   - `.template-reset` color
   - `.beautify-check input` `accent-color`
-  - `.app-header` focus-visible outline (through the token)
+  - [x] `.app-header` focus-visible outline (through the token)
 - [ ] Decide the `.brand-icon` treatment: sky gradient to match the popup mark, or teal to match the accent.
 - [ ] Leave `editor/editor.html` line 292 (blue drawing swatch) unchanged.
 - **Done when:** every accent-colored editor control is teal and the only blue left in the editor is the annotation swatch.
