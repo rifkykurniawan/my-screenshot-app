@@ -1,6 +1,6 @@
 # Teal Accent Migration: 3-Day Plan
 
-Status: Day 1 code complete, Day 2 pending
+Status: Day 2 code complete, Day 3 pending
 Started: 2026-11-27
 Last updated: 2026-11-27
 
@@ -26,7 +26,7 @@ The rewrite is small: one token family plus about 17 hard-coded values across `s
 
 - [x] **Teal value**: `#14b8a6` base, `#0d9488` hover, `#5eead4` light for slider hover.
 - [x] **Annotation palette**: keep the blue `#3b82f6` drawing swatch. It is a user tool color, not chrome. Add teal as an extra drawing color only if you ask for it.
-- [ ] **Brand mark**: keep the popup and capture mark sky `#38bdf8`. The editor `.brand-icon` is currently a blue gradient, so align it to sky for consistency, or switch it to teal if you want the mark to match the accent.
+- [x] **Brand mark**: kept sky `#38bdf8`. The editor `.brand-icon` now uses a sky gradient to match the popup mark.
 - [ ] **Collision**: teal and the emerald area mode never share a screen except the popup focus ring. Accept that, or shift the area mode to a greener green.
 
 ## Day 1: Token layer and shared components
@@ -56,17 +56,24 @@ The rewrite is small: one token family plus about 17 hard-coded values across `s
 
 ## Day 2: Editor surface and states
 
-- [ ] Remove the local `--accent-blue` and `--accent-blue-hover` variables in `editor/editor.css` and point every use at `var(--accent)` / `var(--accent-hover)`.
-- [ ] Replace the hard-coded blue values in `editor/editor.css`:
+- [x] Remove the local `--accent-blue` and `--accent-blue-hover` variables in `editor/editor.css` and point every use at `var(--accent)` / `var(--accent-hover)`.
+- [x] Replace the hard-coded blue values in `editor/editor.css`:
   - `.tool-btn.active` color, background and border
   - `.opacity-control.highlight-active`, `.blur-controls.blur-active`, `.crop-controls.crop-active` borders
   - `.beautify-preset.active` border and background
   - `.template-reset` color
   - `.beautify-check input` `accent-color`
   - [x] `.app-header` focus-visible outline (through the token)
-- [ ] Decide the `.brand-icon` treatment: sky gradient to match the popup mark, or teal to match the accent.
-- [ ] Leave `editor/editor.html` line 292 (blue drawing swatch) unchanged.
+- [x] Decide the `.brand-icon` treatment: sky gradient to match the popup mark, or teal to match the accent.
+- [x] Leave `editor/editor.html` line 292 (blue drawing swatch) unchanged.
 - **Done when:** every accent-colored editor control is teal and the only blue left in the editor is the annotation swatch.
+- **Recorded 2026-11-27 (headless Chromium 1248 against file://):**
+  - Static grep across `editor`, `popup`, `styles`, `content`, `capture` and `background.js` returns only `editor/editor.html:292`, the blue drawing swatch.
+  - Active tool: `rgb(20, 184, 166)` text, `rgba(20, 184, 166, 0.16)` background, `rgba(20, 184, 166, 0.38)` border.
+  - Brand icon: sky gradient `rgb(56, 189, 248)` to `rgb(2, 132, 199)` with `rgba(56, 189, 248, 0.35)` shadow.
+  - Template reset link, beautify checkbox `accent-color`, and the three control-active borders all resolve to teal.
+  - Beautify preset active: `rgba(20, 184, 166, 0.58)` border and `rgba(20, 184, 166, 0.16)` background.
+  - No console errors.
 
 ## Day 3: Collision audit, verification, docs
 
