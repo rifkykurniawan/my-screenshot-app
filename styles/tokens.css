@@ -23,6 +23,8 @@
     --teal-500: #14b8a6;
     --teal-600: #0d9488;
     --teal-700: #0f766e;
+    --teal-800: #115e59;
+    --teal-900: #134e4a;
     --sky-400: #38bdf8;
     --sky-500: #0ea5e9;
     --sky-600: #0284c7;
@@ -57,6 +59,7 @@
     --border-keycap: rgba(255, 255, 255, 0.2);
     --text-keycap: rgba(255, 255, 255, 0.9);
     --switch-track: rgba(255, 255, 255, 0.2);
+    --switch-on: var(--teal-600);
     --slider-track: rgba(255, 255, 255, 0.18);
     --slider-track-hover: rgba(255, 255, 255, 0.28);
 

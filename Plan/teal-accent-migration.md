@@ -1,6 +1,6 @@
 # Teal Accent Migration: 3-Day Plan
 
-Status: Day 2 code complete, Day 3 pending
+Status: Complete
 Started: 2026-11-27
 Last updated: 2026-11-27
 
@@ -27,7 +27,7 @@ The rewrite is small: one token family plus about 17 hard-coded values across `s
 - [x] **Teal value**: `#14b8a6` base, `#0d9488` hover, `#5eead4` light for slider hover.
 - [x] **Annotation palette**: keep the blue `#3b82f6` drawing swatch. It is a user tool color, not chrome. Add teal as an extra drawing color only if you ask for it.
 - [x] **Brand mark**: kept sky `#38bdf8`. The editor `.brand-icon` now uses a sky gradient to match the popup mark.
-- [ ] **Collision**: teal and the emerald area mode never share a screen except the popup focus ring. Accept that, or shift the area mode to a greener green.
+- [x] **Collision**: accepted. Teal and the emerald area mode never share a screen except the popup focus ring, which is a 2px offset outline, so the ring reads as structure, not as the icon hue.
 
 ## Day 1: Token layer and shared components
 
@@ -77,20 +77,40 @@ The rewrite is small: one token family plus about 17 hard-coded values across `s
 
 ## Day 3: Collision audit, verification, docs
 
-- [ ] Collision audit: confirm teal never appears beside the emerald area mode on the same screen. The one overlap is the popup focus ring on the area card; check it reads as a ring, not as the card's hue.
-- [ ] Measure contrast on the real surfaces (`#0f172a`, `#131a2a`, `#1e293b`):
+- [x] Collision audit: confirm teal never appears beside the emerald area mode on the same screen. The one overlap is the popup focus ring on the area card; check it reads as a ring, not as the card's hue.
+- [x] Measure contrast on the real surfaces (`#0f172a`, `#131a2a`, `#1e293b`):
   - teal icon on the active plate
   - teal on the workspace surface
   - `--text-on-accent` on the teal primary gradient
-- [ ] Verify states on both surfaces: primary hover and active, active tool, focus ring, slider thumb hover, token chip, beautify preset, switch checked, disabled and pending buttons.
-- [ ] Keyboard pass: Tab order unchanged, focus ring visible on every control, Escape still closes the export panel.
-- [ ] Breakpoints: popup at 320px, editor at 1350, 1150, 950, 800, 700 and 480, plus `(pointer: coarse)`.
-- [ ] Check `prefers-reduced-motion: reduce`.
-- [ ] Update `Plan/design-direction.md` palette rows and the accent reason.
-- [ ] Update the Day 4 recorded results in `Plan/base-ui-foundation.md` that cite blue values.
-- [ ] Update `README.md` if it names the accent color.
-- [ ] Run the Delivery Gate and record the result.
+- [x] Verify states on both surfaces: primary hover and active, active tool, focus ring, slider thumb hover, token chip, beautify preset, switch checked, disabled and pending buttons.
+- [x] Keyboard pass: Tab order unchanged, focus ring visible on every control, Escape still closes the export panel.
+- [x] Breakpoints: popup at 320px, editor at 1350, 1150, 950, 800, 700 and 480, plus `(pointer: coarse)`.
+- [x] Check `prefers-reduced-motion: reduce`.
+- [x] Update `Plan/design-direction.md` palette rows and the accent reason.
+- [x] Update the Day 4 recorded results in `Plan/base-ui-foundation.md` that cite blue values.
+- [x] Update `README.md` if it names the accent color. It does not, so no edit.
+- [x] Run the Delivery Gate and record the result.
 - **Done when:** zero blue chrome references remain, every state is teal, contrast is recorded, and the gate passes.
+- **Recorded 2026-11-27 (headless Chromium 1248 against file://):**
+  - Collision: area icon `rgb(52, 211, 153)` emerald, focus outline `rgb(20, 184, 166)` teal. They appear together only as a 2px offset ring around the card.
+  - Contrast on real surfaces, teal `#14b8a6`:
+    - workspace `#0f172a`: 7.17:1
+    - popover `#131a2a`: 6.98:1
+    - raised `#1e293b`: 5.88:1
+    - on the 16% active plate: 5.51:1 workspace, 5.37:1 popover, 4.47:1 raised (icons, 3:1 target)
+  - White on the primary gradient:
+    - base: 5.47:1 at teal-700, 7.58:1 at teal-800
+    - hover: 7.58:1 at teal-800, 9.48:1 at teal-900
+  - Contrast fixes made during the pass:
+    - primary gradient darkened from teal-500/600 (white 2.49:1 and 3.74:1, fail) to teal-700/800, hover teal-800/900.
+    - checked switch track moved to `--switch-on` teal-600 so the white thumb is 3.74:1 instead of 2.49:1.
+  - States: active tool and token chip teal; beautify preset active border 0.58 and background 0.16; focus ring 2px teal; switch checked `rgb(13, 148, 136)` with thumb `translateX(12px)`; disabled 0.5 opacity and `not-allowed`; pending 0.75 opacity, `progress` cursor, `aria-busy` true.
+  - Keyboard: first Tab lands on Save with a 2px teal outline; Escape closes the export panel (`openBefore` true, `closedAfter` true).
+  - Breakpoints 480, 700, 800, 950, 1150, 1350: `scrollWidth` equals `clientWidth` at every width.
+  - Coarse pointer: `(pointer: coarse)` matches, tool buttons 44x44.
+  - Reduced motion: transition duration `1e-05s`.
+  - Popup: 320px, `scrollWidth` equals `clientWidth`, no console errors. Editor: no console errors.
+  - Docs updated: `design-direction.md` palette and accent reason, `base-ui-foundation.md` Day 4 recorded results.
 
 ## Estimate
 
@@ -107,7 +127,7 @@ A 1-day path is possible if you only want the editor accent changed. I do not re
 | :--- | :--- |
 | Teal reads as the emerald area mode | They never share a screen except the popup focus ring; keep mode icons labeled and the ring offset. Shift the area hue only if the audit finds confusion. |
 | Hard-coded blues missed | Run the grep below after the swap and require zero matches outside the annotation swatch. |
-| Contrast drop from blue to teal | Teal measured 5.23:1 on the active plate and 6.84:1 on the preview surface, higher than blue. Re-measure on the real surfaces and record it. |
+| Contrast drop from blue to teal | Teal is brighter than blue. Day 3 recorded 7.17:1 on the workspace, 6.98:1 on the popover and 5.88:1 on raised cards. |
 | Dead tokens left behind | Remove `--blue-*` once unreferenced, or keep only `--blue-500` as a documented drawing color. |
 | Teal primary button looks like success | Success stays emerald and only appears in toasts. Do not reuse teal for success. |
 
@@ -121,8 +141,8 @@ Expected after Day 2: only `editor/editor.html` line 292 (the blue drawing swatc
 
 ## Definition of done
 
-- [ ] Teal is the only action accent; no blue chrome remains.
-- [ ] Annotation palette, brand mark and mode hues are unchanged unless a decision above says otherwise.
-- [ ] Contrast is recorded on every real surface.
-- [ ] Every interactive state is verified on both surfaces.
-- [ ] Docs and the gate are updated.
+- [x] Teal is the only action accent; no blue chrome remains.
+- [x] Annotation palette, brand mark and mode hues are unchanged unless a decision above says otherwise.
+- [x] Contrast is recorded on every real surface.
+- [x] Every interactive state is verified on both surfaces.
+- [x] Docs and the gate are updated.
