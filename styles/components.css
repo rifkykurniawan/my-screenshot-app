@@ -37,7 +37,7 @@
   }
 
   .btn-primary {
-    background: linear-gradient(135deg, var(--blue-600) 0%, var(--blue-700) 100%);
+    background: linear-gradient(135deg, var(--teal-700) 0%, var(--teal-800) 100%);
     color: var(--text-on-accent);
     border-color: var(--border-strong);
     padding: var(--space-2) var(--space-4);
@@ -45,7 +45,7 @@
   }
 
   .btn-primary:hover:not(:disabled) {
-    background: linear-gradient(135deg, var(--blue-500) 0%, var(--blue-600) 100%);
+    background: linear-gradient(135deg, var(--teal-800) 0%, var(--teal-900) 100%);
     box-shadow: var(--shadow-action-hover);
     transform: translateY(-1px);
   }
@@ -324,7 +324,7 @@
   }
 
   :is(.switch, .toggle-control, .beautify-switch) input:checked + :is(.switch-track, .toggle-slider, .beautify-switch-slider) {
-    background-color: var(--accent);
+    background-color: var(--switch-on);
   }
 
   :is(.switch, .toggle-control, .beautify-switch) input:checked + :is(.switch-track, .toggle-slider, .beautify-switch-slider)::before {
@@ -470,7 +470,7 @@
 
   :is(.slider, .opacity-slider, .blur-slider, .quality-slider, .beautify-row input[type="range"])::-webkit-slider-thumb:hover {
     transform: scale(1.15);
-    background: var(--blue-300);
+    background: var(--teal-300);
   }
 
   :is(.slider, .opacity-slider, .blur-slider, .quality-slider, .beautify-row input[type="range"])::-moz-range-track {

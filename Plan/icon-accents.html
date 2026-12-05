@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Accent candidates</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --surface: #131c2e;
+    --inset: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.10);
+    --text: #e2e8f0;
+    --muted: #8795ad;
+    --font: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    padding: 28px;
+    -webkit-font-smoothing: antialiased;
+  }
+  header { margin-bottom: 20px; }
+  h1 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  header p { color: var(--muted); font-size: 12px; margin-top: 6px; max-width: 72ch; line-height: 1.6; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .dir {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .dir h2 { font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 7px; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
+  .hex { color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; margin: 3px 0 12px; }
+  .note { font-size: 10px; line-height: 1.5; color: var(--muted); min-height: 44px; margin-bottom: 12px; }
+  .note b { color: var(--text); font-weight: 600; }
+  .icons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .cell span { color: var(--muted); font-size: 9px; }
+  .btn {
+    width: 38px; height: 38px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--muted);
+    background: transparent;
+  }
+  .btn.hover { background: rgba(255, 255, 255, 0.06); color: var(--text); border-color: var(--border); }
+  .btn.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+  svg.ic {
+    width: 20px; height: 20px;
+    fill: none; stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .states {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 10px; border-top: 1px solid var(--border);
+  }
+  .lbl { font-size: 9px; color: var(--muted); }
+  .spec {
+    margin-top: 18px; padding: 11px 13px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    color: var(--muted); font-size: 11px; line-height: 1.7;
+  }
+  .spec strong { color: var(--text); font-weight: 600; }
+  .dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); margin: 0 7px -1px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Accent candidates for the refined outline set</h1>
+  <p>The icon system does not change here, only the active-tool accent. Capture modes already own sky, violet, emerald, amber and pink, so each candidate is checked for collision with a functional hue.</p>
+</header>
+
+<div class="grid">
+
+  <section class="dir" style="--accent:#3b82f6; --accent-soft:rgba(59,130,246,0.14); --accent-border:rgba(59,130,246,0.35);">
+    <h2><span class="swatch"></span>Action blue</h2>
+    <div class="hex">#3b82f6</div>
+    <p class="note"><b>No collision.</b> Already the editor accent, so it keeps the current product identity and 4.8:1 on the workspace surface.</p>
+    <div class="icons">
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3l5.5 16 2.3-6.2 6.2-2.3L6 3z"/></svg></div><span>Select</span></div>
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v14a1 1 0 0 0 1 1h13"/><path d="M3 7h14a1 1 0 0 1 1 1v13"/></svg></div><span>Crop</span></div>
+      <div class="cell"><div class="btn active"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></div><span>Rectangle</span></div>
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><path d="M5.5 18.5L18.5 5.5"/><path d="M10 5.5h8.5v8.5"/></svg></div><span>Arrow</span></div>
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><path d="M5 6V4.5h14V6"/><path d="M12 4.5v15"/><path d="M8.5 19.5h7"/></svg></div><span>Text</span></div>
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><rect x="7.5" y="7.5" width="3" height="3" rx="0.5" style="fill:currentColor;stroke:none"/><rect x="13.5" y="13.5" width="3" height="3" rx="0.5" style="fill:currentColor;stroke:none"/><rect x="13.5" y="7.5" width="3" height="3" rx="0.5"/><rect x="7.5" y="13.5" width="3" height="3" rx="0.5"/></svg></div><span>Redact</span></div>
+    </div>
+    <div class="states">
+      <span class="lbl">State</span>
+      <div class="btn"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></div>
+      <div class="btn hover"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></div>
+      <div class="btn active"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></div>
+    </div>
+  </section>
+
+  <section class="dir" style="--accent:#6366f1; --accent-soft:rgba(99,102,241,0.16); --accent-border:rgba(99,102,241,0.38);">
+    <h2><span class="swatch"></span>Indigo</h2>
+    <div class="hex">#6366f1</div>
+    <p class="note"><b>Small collision risk.</b> Cooler and more graphic than blue, but sits close to the violet devtools mode hue.</p>
+    <div class="icons">
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3l5.5 16 2.3-6.2 6.2-2.3L6 3z"/></svg></div><span>Select</span></div>
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v14a1 1 0 0 0 1 1h13"/><path d="M3 7h14a1 1 0 0 1 1 1v13"/></svg></div><span>Crop</span></div>
+      <div class="cell"><div class="btn active"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></div><span>Rectangle</span></div>
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><path d="M5.5 18.5L18.5 5.5"/><path d="M10 5.5h8.5v8.5"/></svg></div><span>Arrow</span></div>
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><path d="M5 6V4.5h14V6"/><path d="M12 4.5v15"/><path d="M8.5 19.5h7"/></svg></div><span>Text</span></div>
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><rect x="7.5" y="7.5" width="3" height="3" rx="0.5" style="fill:currentColor;stroke:none"/><rect x="13.5" y="13.5" width="3" height="3" rx="0.5" style="fill:currentColor;stroke:none"/><rect x="13.5" y="7.5" width="3" height="3" rx="0.5"/><rect x="7.5" y="13.5" width="3" height="3" rx="0.5"/></svg></div><span>Redact</span></div>
+    </div>
+    <div class="states">
+      <span class="lbl">State</span>
+      <div class="btn"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></div>
+      <div class="btn hover"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></div>
+      <div class="btn active"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></div>
+    </div>
+  </section>
+
+  <section class="dir" style="--accent:#14b8a6; --accent-soft:rgba(20,184,166,0.16); --accent-border:rgba(20,184,166,0.38);">
+    <h2><span class="swatch"></span>Teal</h2>
+    <div class="hex">#14b8a6</div>
+    <p class="note"><b>Collision risk.</b> Distinct from emerald in hex, but at 20px it can read as the area mode hue. Better kept as a status color.</p>
+    <div class="icons">
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3l5.5 16 2.3-6.2 6.2-2.3L6 3z"/></svg></div><span>Select</span></div>
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v14a1 1 0 0 0 1 1h13"/><path d="M3 7h14a1 1 0 0 1 1 1v13"/></svg></div><span>Crop</span></div>
+      <div class="cell"><div class="btn active"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></div><span>Rectangle</span></div>
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><path d="M5.5 18.5L18.5 5.5"/><path d="M10 5.5h8.5v8.5"/></svg></div><span>Arrow</span></div>
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><path d="M5 6V4.5h14V6"/><path d="M12 4.5v15"/><path d="M8.5 19.5h7"/></svg></div><span>Text</span></div>
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><rect x="7.5" y="7.5" width="3" height="3" rx="0.5" style="fill:currentColor;stroke:none"/><rect x="13.5" y="13.5" width="3" height="3" rx="0.5" style="fill:currentColor;stroke:none"/><rect x="13.5" y="7.5" width="3" height="3" rx="0.5"/><rect x="7.5" y="13.5" width="3" height="3" rx="0.5"/></svg></div><span>Redact</span></div>
+    </div>
+    <div class="states">
+      <span class="lbl">State</span>
+      <div class="btn"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></div>
+      <div class="btn hover"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></div>
+      <div class="btn active"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></div>
+    </div>
+  </section>
+
+  <section class="dir" style="--accent:#06b6d4; --accent-soft:rgba(6,182,212,0.16); --accent-border:rgba(6,182,212,0.38);">
+    <h2><span class="swatch"></span>Cyan</h2>
+    <div class="hex">#06b6d4</div>
+    <p class="note"><b>Collision risk.</b> Bright and technical, but it competes with the sky viewport mode and the brand mark. Two blues on one screen.</p>
+    <div class="icons">
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3l5.5 16 2.3-6.2 6.2-2.3L6 3z"/></svg></div><span>Select</span></div>
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v14a1 1 0 0 0 1 1h13"/><path d="M3 7h14a1 1 0 0 1 1 1v13"/></svg></div><span>Crop</span></div>
+      <div class="cell"><div class="btn active"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></div><span>Rectangle</span></div>
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><path d="M5.5 18.5L18.5 5.5"/><path d="M10 5.5h8.5v8.5"/></svg></div><span>Arrow</span></div>
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><path d="M5 6V4.5h14V6"/><path d="M12 4.5v15"/><path d="M8.5 19.5h7"/></svg></div><span>Text</span></div>
+      <div class="cell"><div class="btn"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><rect x="7.5" y="7.5" width="3" height="3" rx="0.5" style="fill:currentColor;stroke:none"/><rect x="13.5" y="13.5" width="3" height="3" rx="0.5" style="fill:currentColor;stroke:none"/><rect x="13.5" y="7.5" width="3" height="3" rx="0.5"/><rect x="7.5" y="13.5" width="3" height="3" rx="0.5"/></svg></div><span>Redact</span></div>
+    </div>
+    <div class="states">
+      <span class="lbl">State</span>
+      <div class="btn"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></div>
+      <div class="btn hover"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></div>
+      <div class="btn active"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/></svg></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="spec">
+  <strong>Rule kept:</strong> one accent per screen. The accent carries the active tool, focus ring and primary action. If the accent changes, the accent, accent-action-soft and accent-action-border tokens change together.
+</div>
+</body>
+</html>

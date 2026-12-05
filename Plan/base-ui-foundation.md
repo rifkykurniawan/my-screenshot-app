@@ -32,7 +32,7 @@ Reasons:
 
 ### Decisions to confirm
 
-- [x] **Keep per-mode icon hues in the popup** (violet, emerald, amber, pink) as functional wayfinding, exposed as `--mode-*` tokens, while all chrome uses one accent. Recommended, because the hues map to capture modes and speed up scanning. The core palette stays slate plus one blue accent; mode hues are functional status colors, not decoration.
+- [x] **Keep per-mode icon hues in the popup** (violet, emerald, amber, pink) as functional wayfinding, exposed as `--mode-*` tokens, while all chrome uses one accent. Recommended, because the hues map to capture modes and speed up scanning. The core palette stays slate plus one teal accent; mode hues are functional status colors, not decoration.
 - [x] **Font route**: self-host Plus Jakarta Sans in `fonts/` and drop the Google Fonts `<link>`. This removes a third-party render-blocking request and makes the README's "100% local" claim true. If the font files cannot be fetched, fall back to the system stack through `--font-family`; nothing else in the plan depends on the font.
 
 The mode hues remain tokenized as `--mode-*` and are used only on mode icons. The font is self-hosted at `fonts/PlusJakartaSans-Variable.woff2`, so no request leaves the extension.
@@ -92,7 +92,7 @@ Recorded results:
 - Removed the unlayered global reset from `editor.css` so the shared base reset and component layer can apply without stripping component padding.
 - Verified computed styles: Save is 8px 12px padding with a 35px height; Copy is 8px 16px with a 35px height; icon buttons stay 30px square; chips keep their 4px radius; keyboard keys use the dark keycap tokens.
 - Badge text uses `--text-main` for crop and value badges so small labels keep AA contrast on tinted surfaces.
-- Verified states: mode card hover changes surface and border; delay chip hover uses the delayed-mode hue; token chip hover strengthens its blue surface; disabled icon button stays at 0.5 opacity with no hover change; focus ring is a 2px blue outline.
+- Verified states: mode card hover changes surface and border; delay chip hover uses the delayed-mode hue; token chip hover strengthens its teal surface; disabled icon button stays at 0.5 opacity with no hover change; focus ring is a 2px teal outline.
 - Popup checked at 320px; editor checked at 600px and 400px with no page overflow.
 - Coarse pointer controls keep a 44px minimum target, including icon-only Save and Copy.
 - `popup.js` and `editor.js` were not edited.
@@ -111,10 +111,10 @@ Recorded results:
 
 Recorded results (headless Chromium 1248 against `python3 -m http.server`):
 
-- Switch: `.toggle-control`, `.beautify-switch` share one `.switch` base. Clicking the URL Bar label sets `checked`, track `rgb(59, 130, 246)`, thumb `translateX(12px)`, track 28x16 at `999px` radius. Hidden input stays keyboard-focusable with the 2px focus ring on the track.
-- Segmented: `.beautify-segment` and `.redact-mode-toggle` both report 2px padding, 2px gap, 8px wrapper radius, 6px button radius. Active state uses `--accent-action-soft` `rgba(59, 130, 246, 0.14)` plus `--accent-action-border` `rgba(59, 130, 246, 0.32)`; inactive buttons stay transparent with `--text-muted`.
+- Switch: `.toggle-control`, `.beautify-switch` share one `.switch` base. Clicking the URL Bar label sets `checked`, track `rgb(13, 148, 136)`, thumb `translateX(12px)`, track 28x16 at `999px` radius. Hidden input stays keyboard-focusable with the 2px teal focus ring on the track.
+- Segmented: `.beautify-segment` and `.redact-mode-toggle` both report 2px padding, 2px gap, 8px wrapper radius, 6px button radius. Active state uses `--accent-action-soft` `rgba(20, 184, 166, 0.16)` plus `--accent-action-border` `rgba(20, 184, 166, 0.38)`; inactive buttons stay transparent with `--text-muted`.
 - Fields: `.format-select` keeps its inline SVG arrow through `background-image`, `background-position: calc(100% - 9px) 50%`, `no-repeat`, and 26px right padding; radius 8px. `.template-input` keeps the monospace stack and `user-select: text`. Both share `7px 10px` padding and the hover/focus-visible border.
-- Sliders: all four inputs (`.quality-slider`, `#beautify-padding`, `#opacity-slider`, `#blur-intensity-slider`) resolve to the shared 18px host height, 5px track and 14px blue thumb; visible in the panel and rail captures.
+- Sliders: all four inputs (`.quality-slider`, `#beautify-padding`, `#opacity-slider`, `#blur-intensity-slider`) resolve to the shared 18px host height, 5px track and 14px teal thumb; visible in the panel and rail captures.
 - Panel: `.export-settings-panel` renders `--surface-popover` `#131a2a`, border `rgba(255, 255, 255, 0.18)`, `--radius-lg` 12px, `--shadow-panel` `0 18px 40px rgba(0, 0, 0, 0.55)`.
 - Pending: forcing `.is-pending` + `disabled` on Copy yields opacity 0.75, `cursor: progress`, `aria-busy="true"`, then clears back. Removed the unlayered `.app-header button:disabled { cursor: not-allowed }` duplicate in `editor.css` that was silently overriding the pending cursor.
 - Error: `.badge-dimension.is-error` renders `--danger-text` `rgb(252, 165, 165)` on `--danger-soft` `rgba(239, 68, 68, 0.18)` with `--danger-border` `rgba(239, 68, 68, 0.4)`; `editor.js` sets the text to "Image failed to load" only when `imageLoadError` is true.

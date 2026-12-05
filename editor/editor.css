@@ -7,8 +7,6 @@
   --border-hover: rgba(255, 255, 255, 0.18);
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
-  --accent-blue: #3b82f6;
-  --accent-blue-hover: #2563eb;
   --accent-emerald: #10b981;
   --danger: #ef4444;
   --topbar-primary-height: 56px;
@@ -120,7 +118,7 @@ body {
 .app-header button:focus-visible,
 .app-header select:focus-visible,
 .app-header input:focus-visible {
-  outline: 2px solid var(--accent-blue);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -140,12 +138,12 @@ body {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, var(--sky-400) 0%, var(--sky-600) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+  color: var(--text-on-accent);
+  box-shadow: var(--shadow-brand);
 }
 
 .brand-title {
@@ -228,9 +226,9 @@ body {
 }
 
 .tool-btn.active {
-  color: #3b82f6;
-  background: rgba(59, 130, 246, 0.14);
-  border-color: rgba(59, 130, 246, 0.35);
+  color: var(--accent);
+  background: var(--accent-action-soft);
+  border-color: var(--accent-action-border);
 }
 
 .toolbar-divider {
@@ -373,7 +371,7 @@ body {
 .opacity-control.highlight-active {
   display: flex;
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(59, 130, 246, 0.35);
+  border-color: var(--accent-action-border);
   color: #e2e8f0;
 }
 
@@ -407,7 +405,7 @@ body {
 .blur-controls.blur-active {
   display: flex;
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(59, 130, 246, 0.35);
+  border-color: var(--accent-action-border);
   color: #e2e8f0;
 }
 
@@ -450,7 +448,7 @@ body {
 .crop-controls.crop-active {
   display: flex;
   background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(59, 130, 246, 0.35);
+  border-color: var(--accent-action-border);
   color: #e2e8f0;
 }
 
@@ -661,7 +659,7 @@ body {
   background: transparent;
   border: none;
   border-radius: 5px;
-  color: var(--accent-blue);
+  color: var(--accent);
   font-family: inherit;
   font-size: 0.72rem;
   font-weight: 600;
@@ -718,8 +716,8 @@ body {
 }
 
 .beautify-preset.active {
-  border-color: rgba(59, 130, 246, 0.6);
-  background: rgba(59, 130, 246, 0.12);
+  border-color: var(--accent-action-border-hover);
+  background: var(--accent-action-soft);
   color: #e2e8f0;
 }
 
@@ -839,7 +837,7 @@ body {
 .beautify-check input[type="checkbox"] {
   width: 14px;
   height: 14px;
-  accent-color: var(--accent-blue);
+  accent-color: var(--accent);
   cursor: pointer;
 }
 
