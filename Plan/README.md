@@ -10,6 +10,10 @@ Plan for building new features on top of Screen Snap (Chrome MV3 extension).
 > so the schedule from Day 10 onward moved one day earlier.
 > Day 17 (copy as Markdown / base64) was dropped, so later days were renumbered 17-29.
 
+## Status
+
+See [progress-tracker.md](progress-tracker.md) for the live checklist. Week 1 is complete, and several Week 2 to Week 4 items have shipped.
+
 ## Files
 | File | Days | Theme |
 | :--- | :--- | :--- |
@@ -21,7 +25,10 @@ Plan for building new features on top of Screen Snap (Chrome MV3 extension).
 | [week-5-productivity-release.md](week-5-productivity-release.md) | 28-29 | Settings and v2.0 release |
 | [progress-tracker.md](progress-tracker.md) | 1-29 | Checklist |
 
-## Already Available (not in scope)
+## Related Docs
+- [design-direction.md](design-direction.md): UI direction, palette, typography and motion.
+
+## Already Available When This Plan Started (not in scope)
 Viewport and window capture, rectangle/arrow/text, colors, stroke sizes,
 undo/redo, URL + timestamp header, copy to clipboard.
 

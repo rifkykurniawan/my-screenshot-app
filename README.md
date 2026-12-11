@@ -1,6 +1,6 @@
-# Screen Snap & Rectangle Editor
+# Screen Snap
 
-A lightweight, productivity-focused Chrome extension for capturing and annotating screenshots. Capture the current viewport (instantly or on a timer), a selected region, an entire scrolling page, or the full Chrome window (including docked DevTools / Inspect Element), highlight content with crisp rectangles, then copy the final image to the clipboard or save it as PNG, JPEG, WebP, or PDF. The editor tab closes automatically after copying so you can paste directly into chats, emails, documents, or task managers.
+A lightweight, productivity-focused Chrome extension for capturing and annotating screenshots. Capture the current viewport (instantly or on a timer), a selected region, an entire scrolling page, or the full Chrome window (including docked DevTools / Inspect Element), then mark it up with shapes, arrows, step markers, highlights, redactions, text, and stickers. Copy the result to the clipboard or save it as PNG, JPEG, WebP, or PDF. The editor tab closes automatically after copying so you can paste directly into chats, emails, documents, or task managers.
 
 ---
 
@@ -17,7 +17,7 @@ A lightweight, productivity-focused Chrome extension for capturing and annotatin
 - **Full-page Capture**: Scrolls the page automatically, grabs a slice per viewport, and stitches them on a canvas. Fixed/sticky headers are hidden after the first slice so they don't repeat, scrollbars are hidden, and your original scroll position is restored. Press `Esc` to cancel.
 - **DevTools / Inspect Element Capture**: Captures the complete browser window with docked developer tools (Console, Network, Elements, etc.) without cropping.
 - **Top URL & Timestamp Header**: Adds a clean browser-style top banner containing the source page URL and capture timestamp (YYYY-MM-DD HH:MM:SS) for viewport captures. Includes an on/off toggle in the toolbar (off by default).
-- **Annotation Tools (Select, Eraser, Rectangle, Ellipse, Line, Arrow, Step, Highlight, Blur, Text)**: 
+- **Annotation Tools (Select, Eraser, Rectangle, Ellipse, Line, Arrow, Step, Highlight, Blur, Text, Sticker):**
   - **Select & Edit Tool (`V`)**: Click any existing annotation to select it, drag to move, drag 8-point handles to resize, nudge with Arrow keys, change colors/strokes live, or press `Delete` / `Backspace` to remove. Double-click text annotations to edit inline.
   - **Eraser Tool (`E`)**: Click any annotation or drag across multiple annotations to remove them instantly with red hover highlight preview, step renumbering, and full undo support.
   - **Rectangle Tool (`R`)**: Draw outline rectangles smoothly to highlight key areas, text, or elements. Hold `Shift` to constrain to a square.
@@ -28,15 +28,15 @@ A lightweight, productivity-focused Chrome extension for capturing and annotatin
   - **Highlighter Tool (`H`)**: Semi-transparent, wide-stroke marker with adjustable opacity (15%–85%). Hold `Shift` to snap to a straight horizontal line.
   - **Blur / Redact Tool (`B`)**: Redact sensitive data by dragging rectangular regions with Pixelate (block sampling) or smooth Gaussian Blur modes and a 5-level intensity slider. Hold `Shift` to constrain to a square.
   - **Text Tool (`T`)**: Click anywhere on the screenshot to type custom text annotations with auto-resizing, live colors, and clear drop-shadow legibility.
+  - **Sticker Tool (`S`)**: Pick an emoji from the palette and click to stamp it onto the screenshot.
 - **Curated Color Palette**: Pre-configured high-contrast colors (Crimson Red, Orange, Yellow, Green, Cyan, Blue, White) plus a native custom color picker.
 - **Adjustable Stroke / Font Size**: Choose from 4 line weights & corresponding font sizes (Thin: 2px / 16px, Medium: 4px / 22px, Thick: 7px / 32px, Bold: 11px / 44px).
 - **Zoom & Pan**: Zoom the canvas with `Ctrl` + mouse wheel, the floating zoom controls, or `Ctrl + =` / `Ctrl + -`. Press **Fit** (`Ctrl + 0`) to fit the whole screenshot in the window or **1:1** (`Ctrl + 1`) for actual pixels, then hold `Space` and drag to pan. Drawings, text, crops, and selection handles are mapped correctly at every zoom level, so annotations always land exactly where you click.
-- **Beautify Mode**: Wrap the screenshot in a polished presentation frame with a solid or gradient background, adjustable padding and rounded corners, and an optional drop shadow. Pick a one-click preset (Sunset, Ocean, Grape, Mint, Midnight, Snow) or fine-tune the colors, then Copy or Save — the styling is baked into the exported image for every format, including PDF.
-
+- **Beautify Mode**: Wrap the screenshot in a polished presentation frame with a solid or gradient background, adjustable padding and rounded corners, and an optional drop shadow. Pick a one-click preset (Sunset, Ocean, Grape, Mint, Midnight, Snow) or fine-tune the colors, then Copy or Save. The styling is baked into the exported image for every format, including PDF.
 - **History & Undo/Redo**: Full undo (`Ctrl+Z`) and redo (`Ctrl+Y` / `Ctrl+Shift+Z`) support with state preservation when toggling the URL header.
 - **One-Click Copy & Auto-Close**: Click **Copy to Clipboard** or press `Ctrl+C` / `Enter`. The PNG image is written directly to your system clipboard, and the tab closes automatically after confirmation.
 - **Save as PNG / JPEG / WebP / PDF**: Click **Save** or press `Ctrl+S`, pick a format from the selector, and adjust the quality slider for lossy formats. JPEG and PDF exports are flattened onto white so transparent regions never turn black. PDF exports produce a single page that exactly fits the annotated image, ready to attach to emails, tickets, or reports. Files download directly to your Downloads folder using a filename template such as `{domain}_{date}_{time}` (see [Filename Templates](#filename-templates)).
-- **100% Local & Privacy-Friendly**: Runs entirely in your browser without external servers, telemetry, or tracking.
+- **Runs Locally**: No external servers, telemetry, or tracking.
 
 ---
 
@@ -56,7 +56,7 @@ This extension can be installed on any Chromium-based browser (Google Chrome, Mi
 4. In the top left corner, click **Load unpacked** (or click the refresh icon if you have already loaded it).
 5. Select the project root folder (the folder containing `manifest.json`).
 6. The extension is now installed and ready to use!
-7. *(Recommended)*: Click the puzzle piece icon (Extensions) in the Chrome toolbar and pin 📌 the extension for quick access.
+7. *(Recommended)*: Click the puzzle piece icon (Extensions) in the Chrome toolbar and pin the extension for quick access.
 
 ---
 
@@ -71,7 +71,7 @@ This extension can be installed on any Chromium-based browser (Google Chrome, Mi
    - **Select Area**: The page dims with a frozen preview; drag a rectangle around the part you want (press `Esc` to cancel).
    - **Full Page**: The page scrolls automatically while each slice is captured, then the stitched tall image opens in the editor (press `Esc` to cancel).
    - **Delayed Capture**: Pick **3s**, **5s**, or **10s**, then set up the page (open menus, expand sections) while the countdown badge ticks down. The viewport is captured when the timer ends (click the badge or press `Esc` to cancel).
-4. Draw rectangles, ellipses, lines, arrows, highlights, or add text to point out details.
+4. Draw rectangles, ellipses, lines, arrows, step markers, highlights, or redactions, add text or stickers, then copy or save the result.
 5. Click **"Copy to Clipboard"** (or press `Ctrl + C` / `Enter`).
 6. Paste (`Ctrl + V` / `Cmd + V`) directly into Slack, Teams, Notion, Google Docs, GitHub, etc.
 
@@ -85,7 +85,7 @@ This extension can be installed on any Chromium-based browser (Google Chrome, Mi
 
 ## Filename Templates
 
-Click the **filename template** button (file icon) next to the format selector in the editor header to control how saved files are named. The template is stored with the extension and reused for every save, and the panel shows a live preview of the generated filename.
+Open the **Export settings** panel (the sliders icon in the editor header), then edit the **Filename template** field to control how saved files are named. The template is stored with the extension and reused for every save, and the panel shows a live preview of the generated filename.
 
 | Token | Becomes |
 | :--- | :--- |
@@ -121,21 +121,20 @@ The default template is `screen-snap_{date}_{time}`, and the format's extension 
 | `B` | Select Blur / Redact tool (Hold `Shift` to constrain to square region) |
 | `T` | Select Text tool (Double-click existing text in Select mode to edit) |
 | `S` | Select Sticker tool (Pick an emoji, then click to stamp) |
-| `W` | Toggle the Watermark panel |
 | `Delete` or `Backspace` | Delete selected annotation |
 | `Arrow Keys` *(+ Shift for 10px)* | Nudge selected annotation |
 | `Enter` *(while typing text)* | Commit text annotation |
 | `Shift + Enter` *(while typing text)* | Insert newline in text annotation |
-| `Ctrl + C` or `Enter` *(Cmd+C on Mac)* | Copy screenshot to clipboard & auto-close tab |
-| `Ctrl + S` *(Cmd+S on Mac)* | Save screenshot in the selected format (PNG / JPEG / WebP / PDF) |
+| `Ctrl + C` or `Enter` *(Cmd + C on Mac)* | Copy screenshot to clipboard & auto-close tab |
+| `Ctrl + S` *(Cmd + S on Mac)* | Save screenshot in the selected format (PNG / JPEG / WebP / PDF) |
 | `Ctrl + Wheel` | Zoom the canvas in / out around the mouse pointer |
-| `Ctrl + =` / `Ctrl + -` *(Cmd on Mac)* | Zoom the canvas in / out |
-| `Ctrl + 0` *(Cmd+0 on Mac)* | Fit the screenshot to the window |
-| `Ctrl + 1` *(Cmd+1 on Mac)* | Reset zoom to 100% (actual size) |
+| `Ctrl + =` / `Ctrl + -` *(Cmd + = / Cmd + - on Mac)* | Zoom the canvas in / out |
+| `Ctrl + 0` *(Cmd + 0 on Mac)* | Fit the screenshot to the window |
+| `Ctrl + 1` *(Cmd + 1 on Mac)* | Reset zoom to 100% (actual size) |
 | `Space + Drag` | Pan the zoomed canvas |
-| `Ctrl + Z` *(Cmd+Z on Mac)* | Undo last annotation |
-| `Ctrl + Y` or `Ctrl + Shift + Z` | Redo annotation |
-| `Escape` | Cancel current drawing drag, deselect annotation, or dismiss active text |
+| `Ctrl + Z` *(Cmd + Z on Mac)* | Undo last annotation |
+| `Ctrl + Y` or `Ctrl + Shift + Z` *(Cmd + Y / Cmd + Shift + Z on Mac)* | Redo annotation |
+| `Escape` | Cancel current drawing drag, deselect annotation, dismiss active text, or close the Export settings panel |
 
 > **Note**: You can customize extension keyboard shortcuts anytime by visiting `chrome://extensions/shortcuts` in your browser.
 
@@ -177,6 +176,13 @@ my-screenshot-app/
 │   ├── editor.html          # Markup and toolbar controls
 │   ├── editor.css           # Modern dark-mode styling
 │   └── editor.js            # Canvas rendering, URL bar, shapes, clipboard & export logic
+├── styles/                  # Shared design layer
+│   ├── tokens.css           # Color, type, spacing and motion tokens
+│   ├── base.css             # Reset, focus, cursor and motion rules
+│   └── components.css       # Shared buttons, chips, switches, fields and panels
+├── fonts/                   # Self-hosted Plus Jakarta Sans
+│   └── PlusJakartaSans-Variable.woff2
+├── Plan/                    # Roadmap, progress tracker and design direction
 └── README.md                # Project documentation
 ```
 
