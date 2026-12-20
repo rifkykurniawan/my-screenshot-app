@@ -1,4 +1,4 @@
-# Chrome Web Store Publishing Plan
+# Chrome Web Store Publishing: 5-Day Plan
 
 Status: Planned
 Started: 2026-12-20
@@ -8,8 +8,8 @@ Publish Screen Snap as a public Chrome extension. The app code is already Manife
 
 ## Time and cost
 
-- **Prep work:** 3 to 4 working days. Day 1 and Day 3 are half days; Day 2 is the biggest block because of screenshots and store copy.
-- **Review:** typically 1 to 3 business days, sometimes longer. Allow up to 2 weeks for a first submission and plan for one rejection cycle.
+- **Prep work:** 5 working days. Days 1, 4 and 5 are focused half days; Days 2 and 3 carry the screenshot and copy work.
+- **Review:** typically 1 to 3 business days, sometimes longer. Allow up to 2 weeks for a first submission and plan for one rejection cycle. The review wait is outside the 5 working days.
 - **Fee:** one-time developer registration fee (historically US$5; confirm the current amount at signup).
 - **Updates:** every new version goes through review again.
 
@@ -54,14 +54,20 @@ Publish Screen Snap as a public Chrome extension. The app code is already Manife
 - [ ] Test every capture mode, the editor, all export formats, and copy to clipboard.
 - [ ] **Done when:** the extracted zip loads in Chrome with no errors in `chrome://extensions` and every mode works.
 
-## Day 2: Store assets and listing copy
+## Day 2: Store screenshots
 
-- [ ] **Screenshots** (1 to 5, 1280x800 or 640x400, PNG or JPEG). Use a clean demo page with no real personal data:
+- [ ] Capture the store screenshots (1 to 5, 1280x800 or 640x400, PNG or JPEG). Use a clean demo page with no real personal data:
   - Popup with the five capture modes.
   - Editor with rectangles, arrows, step markers, and text.
   - Blur or pixelate redaction in use.
   - Select-area overlay or delayed-capture countdown badge.
   - Export settings panel with Beautify.
+- [ ] Check every image at full size: text is legible, no unwanted browser chrome, no personal data.
+- [ ] Save the final files in a local `store-assets/screenshots/` folder and keep that folder out of the extension zip.
+- [ ] **Done when:** five screenshots are the exact required size and show the real extension.
+
+## Day 3: Promo assets and listing copy
+
 - [ ] **Small promo tile** 440x280 (recommended).
 - [ ] **Marquee promo tile** 1400x560 (optional, for featured placement).
 - [ ] **Store icon** 128x128 comes from `icons/icon128.png`; confirm it is the current mark.
@@ -70,9 +76,10 @@ Publish Screen Snap as a public Chrome extension. The app code is already Manife
 - [ ] **Support URL:** `https://github.com/rifkykurniawan/my-screenshot-app/issues`.
 - [ ] **Homepage URL:** `https://github.com/rifkykurniawan/my-screenshot-app`.
 - [ ] **Privacy policy URL:** the hosted `PRIVACY.md`.
-- [ ] **Done when:** every asset is the exact required size, and the copy matches the built version.
+- [ ] Review the copy for stale features. Do not mention Watermark, since that UI is not mounted.
+- [ ] **Done when:** every asset is the exact required size, the copy matches the built version, and all URLs resolve.
 
-## Day 3: Developer account and privacy practices
+## Day 4: Developer account and privacy practices
 
 - [ ] Register at the Chrome Web Store Developer Dashboard, pay the one-time fee, verify the email, and enable 2-step verification.
 - [ ] Complete any identity verification the account asks for.
@@ -84,20 +91,24 @@ Publish Screen Snap as a public Chrome extension. The app code is already Manife
   - **Remote code:** none.
   - **Privacy policy URL:** the hosted policy.
   - **Trader status:** non-trader, unless you sell or monetize the extension.
-- [ ] Fill the **Store listing** tab with the Day 2 copy and assets.
+- [ ] Fill the **Store listing** tab with the Day 2 and Day 3 assets and copy.
 - [ ] Fill the **Distribution** tab: Public, regions, free.
 - [ ] **Done when:** the dashboard shows no missing required fields.
 
-## Day 4: Pre-submission review and submit
+## Day 5: Pre-submission QA and submit
 
-- [ ] Re-run the pre-submission checklist below.
+- [ ] Re-run the pre-submission checklist below against the exact zip you uploaded.
+- [ ] Re-test the extracted zip in Chrome: all capture modes, the editor, export formats, and shortcuts.
+- [ ] Upload a fresh zip if anything changed after the Day 4 upload.
 - [ ] Submit for review and record the submission date and version.
-- [ ] **Done when:** the dashboard status is Pending review.
+- [ ] **Done when:** the dashboard status is Pending review and the uploaded version matches the tested zip.
 
-## Day 5: Review follow-up and post-publish
+## Review and post-publish
+
+This starts after Day 5 and depends on Google's queue. It is not counted in the 5 working days.
 
 - [ ] Monitor the dashboard and the developer email for the result.
-- [ ] If rejected, fix the cited item and resubmit. Do not argue with a policy issue; correct the package or listing.
+- [ ] If rejected, fix the cited item and resubmit. Correct the package or listing rather than arguing with a policy issue.
 - [ ] Once published, install from the store in a clean Chrome profile.
 - [ ] Test all five capture modes, every shortcut, the editor, and every export format.
 - [ ] Confirm the listing name, screenshots, privacy policy link, and version.
