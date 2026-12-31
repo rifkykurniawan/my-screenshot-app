@@ -8,9 +8,9 @@ A lightweight, productivity-focused Chrome extension for capturing and annotatin
 
 - **Icon Popup Menu**: Quick access popup menu offering 5 capture modes:
   - **Normal Viewport**: Instant screenshot of active tab webpage area (`Alt+Shift+S`).
-  - **Include DevTools**: Full Chrome window capture including inspect element / DevTools panel and browser bar (`Alt+Shift+W`).
   - **Select Area**: Drag a rectangle over the page to capture just that region (`Alt+Shift+R`).
   - **Full Page**: Scroll and stitch the whole page into one tall image (`Alt+Shift+F`).
+  - **Include DevTools**: Full Chrome window capture including inspect element / DevTools panel and browser bar (`Alt+Shift+W`).
   - **Delayed Capture**: Pick a 3s, 5s, or 10s timer and the viewport is captured when it ends.
 - **Delayed Capture**: A floating countdown badge (with a progress ring) sits on the page while the toolbar badge mirrors the remaining seconds, so you can open menus, hover states, or tooltips first. Click the badge or press `Esc` to cancel, and the countdown also stops if you switch tabs. The last used delay is remembered.
 - **Select-area Capture**: A dimmed overlay shows a frozen copy of the page; drag the region you want and the crop opens directly in the editor. Press `Esc` to cancel.
@@ -67,9 +67,9 @@ This extension can be installed on any Chromium-based browser (Google Chrome, Mi
 2. Click the **Screen Snap** icon in your browser toolbar.
 3. Select your desired capture mode:
    - **Normal Viewport**: Instantly captures the visible page area and opens the editor.
-   - **Include DevTools**: A screen-picker prompt will appear. Under the **"Window"** tab, select your Chrome window and click **Share**.
    - **Select Area**: The page dims with a frozen preview; drag a rectangle around the part you want (press `Esc` to cancel).
    - **Full Page**: The page scrolls automatically while each slice is captured, then the stitched tall image opens in the editor (press `Esc` to cancel).
+   - **Include DevTools**: A screen-picker prompt will appear. Under the **"Window"** tab, select your Chrome window and click **Share**.
    - **Delayed Capture**: Pick **3s**, **5s**, or **10s**, then set up the page (open menus, expand sections) while the countdown badge ticks down. The viewport is captured when the timer ends (click the badge or press `Esc` to cancel).
 4. Draw rectangles, ellipses, lines, arrows, step markers, highlights, or redactions, add text or stickers, then copy or save the result.
 5. Click **"Copy to Clipboard"** (or press `Ctrl + C` / `Enter`).
